@@ -39,8 +39,12 @@ param.ValueUpdated = (p) => Log(p.Value);
 //listen for any changes on the parameter
 //some of the options of the parameter will be updated but since we don't know which ones, we'll have to take over all of them
 param.Updated = (p) => 
-{ 
-   param.Label = p.Label; 
+{
+   //get application object from a list
+   var appObj = AppObjects[p.Id];
+
+   //update application object
+   appObj.Label = p.Label; 
    //...
 }
 
