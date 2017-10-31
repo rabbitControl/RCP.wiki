@@ -18,7 +18,8 @@ param.Value = 0.5f;
 param.TypeDefinition.Minimum = -1.0f;
 param.TypeDefinition.Maximum = 1.0f;
 
-Rabbit.AddParameter(param);
+//expose parameter
+Rabbit.AddParameter(param); //sends add to all clients
 
 //update value
 param.Value = 0.2f; //sends an update to all clients
