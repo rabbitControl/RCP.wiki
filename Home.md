@@ -30,9 +30,6 @@ param.Label = "My better Float"; //sends an update to all clients
 //update typedefinition
 param.TypeDefinition.Minimum = 0f; //sends an update to all clients
 
-//remove 
-Rabbit.RemoveParameter(param);
-
 //listen for value changes on the parameter
 param.ValueUpdated = (p) => Log(p.Value);
 
@@ -46,10 +43,13 @@ param.Updated = (p) =>
    //update application object
    appObj.Label = p.Label; 
    //...
-}
+};
 
 //listen for changes on the typedefinition
 param.TypeDefinition.Updated = (p) => param.TypeDefinition.Minimum = p.TypeDefinition.Minimum;
+
+//remove parameter
+Rabbit.RemoveParameter(param);
 ```
 
 ## Typical client usage
