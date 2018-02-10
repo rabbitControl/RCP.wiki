@@ -47,6 +47,7 @@ boolean updateParameter(Parameter param);
 boolean removeParameter(Parameter param);
 Parameter getParameter(int id);
 void setUpdateListener(UpdateListener listener);
+void setErrorListener(ErrorListener listener);
 ```
 
 ### RCPClient:
@@ -60,5 +61,6 @@ void setRemoveListener(RemoveListener listener);
 void init();
 void update(Parameter param);
 Parameter getParameter(int id);
+void setErrorListener(ErrorListener listener);
 ```
 
