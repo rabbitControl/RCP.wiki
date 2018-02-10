@@ -59,5 +59,6 @@ void setUpdateListener(UpdateListener listener);
 void setRemoveListener(RemoveListener listener);
 void init();
 void update(Parameter param);
+Parameter getParameter(int id);
 ```
 
