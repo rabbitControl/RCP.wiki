@@ -1,6 +1,30 @@
-## Classes:
+## Namespaces
+// prefix: org.rabbitcontrol
+rcp
+  RCPServer
+  RCPClient
+rcp.transporter
+  ServerTransporter (interface)
+  ClientTransporter (interface)
+  WebsocketServerTransporter
+  WebsocketClientTransporter
+  ...
+rcp.parameter
+  Parameter (interface)
+  BooleanParameter
+  ...
+rcp.exceptions
+  RCPDataErrorException
+  RCPUnsupportedFeatureException
+  ...
+rcp.protocol
+  RcpTypes (generated from kaitai)
+  Packet
 
-### RCPServer:
+
+## Classes
+
+### RCPServer
 
 ```java
 RCPServer(ServerTransporter transporter);
@@ -30,6 +54,7 @@ void setUpdateListener(UpdateListener listener);
 void setUpdateValueListener(UpdateValueListener listener);
 void setRemoveListener(RemoveListener listener);
 void setErrorListener(ErrorListener listener);
+void setStatusListener(StatusListener listener);
 
 void init();
 void update(Parameter param);
@@ -37,11 +62,20 @@ void update(Parameter param);
 Parameter getParameter(int id);
 ```
 
+enum Status {
+  NO_TRANSPORTER,  
+  NOT_CONNECTED,
+  CONNECTED,
+  INITIALIZING,
+  VERSION_MISSMATCH,
+  OK
+}
+
 ***
 
-## Interfaces:
+## Interfaces
 
-### ServerTransporter:
+### ServerTransporter
 
 ```java
 void sendToOne(byte[] _data, Object _id);
@@ -49,35 +83,39 @@ void sendToAll(byte[] _data, Object _excludeId);
 void received(byte[] _data, Object _id);
 ```
 
-### ClientTransporter:
+### ClientTransporter
 
 ```java
 void send(byte[] _data);
 void received(byte[] _data);
 ```
 
-### AddListener:
+### AddListener
 ```java
 void added(Parameter param);
 ```
 
-### UpdateListener:
+### UpdateListener
 ```java
 void updated(Parameter param);
 ```
 
-### UpdateValueListener:
+### UpdateValueListener
 ```java
 void valueUpdated(Parameter param);
 ```
 
-### RemoveListener:
+### RemoveListener
 ```java
 void removed(Parameter param);
 ```
 
-### ErrorListener:
+### ErrorListener
 ```java
 void onError(Exception ex);
 ```
 
+### StatusListener
+```java
+void statusChanged(String status);
+```
