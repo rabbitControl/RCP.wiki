@@ -5,15 +5,18 @@
 ```java
 RCPServer(ServerTransporter transporter);
 void dispose();
+
 boolean addTransporter(ServerTransporter transporter);
 boolean removeTransporter(ServerTransporter transporter);
+
+void setUpdateListener(UpdateListener listener);
+void setUpdateValueListener(UpdateValueListener listener);
+void setErrorListener(ErrorListener listener);
+
 boolean addParameter(Parameter param);
 boolean updateParameter(Parameter param);
 boolean removeParameter(Parameter param);
 Parameter getParameter(int id);
-void setUpdateListener(UpdateListener listener);
-void setUpdateValueListener(UpdateValueListener listener);
-void setErrorListener(ErrorListener listener);
 ```
 
 ### RCPClient:
@@ -21,14 +24,17 @@ void setErrorListener(ErrorListener listener);
 ```java
 RCPClient(ClientTransporter transporter);
 void setTransporter(ClientTransporter transporter);
+
 void setAddListener(AddListener listener);
 void setUpdateListener(UpdateListener listener);
 void setUpdateValueListener(UpdateValueListener listener);
 void setRemoveListener(RemoveListener listener);
+void setErrorListener(ErrorListener listener);
+
 void init();
 void update(Parameter param);
+
 Parameter getParameter(int id);
-void setErrorListener(ErrorListener listener);
 ```
 
 ***
