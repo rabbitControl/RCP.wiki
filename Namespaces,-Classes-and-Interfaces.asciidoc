@@ -58,7 +58,7 @@ void setRemoveListener(RemoveListener listener);
 void setErrorListener(ErrorListener listener);
 void setStatusListener(StatusListener listener);
 
-void init();
+void initialize();
 void update(Parameter param);
 
 Parameter getParameter(int id);
