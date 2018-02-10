@@ -16,8 +16,11 @@ param.Value = 0.5f;
 param.Minimum = -1.0f;
 param.Maximum = 1.0f;
 
+var paramGroup = ParameterFactory.CreateParameterGroup(1);
+paramGroup.addChild(param);
+
 //expose parameter
-Rabbit.AddParameter(param); //sends add to all clients
+Rabbit.AddParameter(paramGroup); //sends add to all clients
 
 //update a parameter value
 param.Value = 0.2f;
