@@ -3,9 +3,7 @@
 ```csharp
 using RCP;
 
-RabbitServer Rabbit;
-
-Rabbit = new RabbitServer();
+var Rabbit = new RCPServer();
 Rabbit.AddTransporter(new WebSocketTransporter(9000));
 
 
@@ -15,27 +13,27 @@ var param = ParameterFactory.CreateNumberParameter<float>(id);
 //holds param.TypeDefinition of type NumberDefinition<float>
 param.Label = "My Float";
 param.Value = 0.5f;
-param.TypeDefinition.Minimum = -1.0f;
-param.TypeDefinition.Maximum = 1.0f;
+param.Minimum = -1.0f;
+param.Maximum = 1.0f;
 
 //expose parameter
 Rabbit.AddParameter(param); //sends add to all clients
 
-//update value
-param.Value = 0.2f; //sends an update to all clients
-
+//update a parameter value
+param.Value = 0.2f;
 //update label
-param.Label = "My better Float"; //sends an update to all clients
+param.Label = "My better Float";
+//update minimum
+param.Minimum = 0f;
 
-//update typedefinition
-param.TypeDefinition.Minimum = 0f; //sends an update to all clients
+Rabbit.UpdateParameter(param); // this sends an update to all clients
 
-//listen for value changes on the parameter
-param.ValueUpdated = (p) => Log(p.Value);
+//listen for value updates on the parameter
+Rabbit.ParameterValueUpdated = (p) => Log(p.Value);
 
 //listen for any changes on the parameter
 //some of the options of the parameter will be updated but since we don't know which ones, we'll have to take over all of them
-param.Updated = (p) => 
+Rabbit.ParameterUpdated = (p) => 
 {
    //get application object from a list
    var appObj = AppObjects[p.Id];
@@ -45,9 +43,6 @@ param.Updated = (p) =>
    //...
 };
 
-//listen for changes on the typedefinition
-param.TypeDefinition.Updated = (p) => param.TypeDefinition.Minimum = p.TypeDefinition.Minimum;
-
 //remove parameter
 Rabbit.RemoveParameter(param);
 ```
@@ -56,20 +51,8 @@ Rabbit.RemoveParameter(param);
 ```csharp
 using RCP;
 
-RabbitClient Carrot;
-
-Carrot = new RabbitClient();
+var Carrot = new RCPClient();
 Carrot.SetTransporter(new WebSocketTransporter("192.168.0.1", 9000));
-
-Carrot.ParameterAdded = (p) => 
-{
-   //create UI matching p
-}; 
-
-Carrot.ParameterRemoved = (p) => 
-{
-  //remove UI matching p
-};
 
 //listen for any parameter changes
 Carrot.ParameterUpdated = (p) => 
@@ -80,33 +63,30 @@ Carrot.ParameterUpdated = (p) =>
 };
 
 //listen for any value changes
-Carrot.ParameterValueUpdated = (p, v) =>
+Carrot.ParameterValueUpdated = (p) =>
 {
    var uip = UIParams[p.Id];
-   switch(p.TypeDefinition.Datatype)
+   switch(p.Datatype)
    { 
-       case Datatype.Float32: uip.Value = (float)v; break;
+       case Datatype.Float32: uip.Value = (float)p.Value; break;
        //...
    }
 };
 
-//listen for any typedefinition changes
-Carrot.TypeDefinitionUpdated = (p) => 
+Carrot.ParameterRemoved = (p) => 
 {
-   var uip = UIParams[p.Id];
-   switch(p.TypeDefinition.Datatype)
-   { 
-       case Datatype.Float32: uip.Minimum = ((NumberDefinition<float>)p.TypeDefinition).Minimum; break;
-       //...
-   }
+  //remove UI matching p
 };
 
-//ask for initial parameters from server
-Carrot.Connected = () => 
-{ 
-   //clear UI
-   Carrot.Initialize();
-};
-
-Carrot.Disconnected = () => { //};
+Carrot.StatusChanged = (status, message) =>
+{
+  // e.g.:
+  switch(status) {
+     case NO_TRANSPORTER: /*show something*/ break;
+     case NOT_CONNECTED: /*show something*/ break;
+     case CONNECTED: Carrot.Initialize(); break;
+     case VERSION_MISSMATCH: ShowMessage(message); break;
+     case OK: /*nop*/ break;
+  }
+}
 ```
