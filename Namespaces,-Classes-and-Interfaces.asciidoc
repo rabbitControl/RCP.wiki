@@ -64,6 +64,7 @@ void update(Parameter param);
 Parameter getParameter(int id);
 ```
 
+```java
 enum Status {
   NO_TRANSPORTER,  
   NOT_CONNECTED,
@@ -72,6 +73,7 @@ enum Status {
   VERSION_MISSMATCH,
   OK
 }
+```
 
 ***
 
@@ -94,22 +96,22 @@ void received(byte[] _data);
 
 ### AddListener
 ```java
-void added(Parameter param);
+void parameterAdded(Parameter param);
 ```
 
 ### UpdateListener
 ```java
-void updated(Parameter param);
+void parameterUpdated(Parameter param);
 ```
 
 ### UpdateValueListener
 ```java
-void valueUpdated(Parameter param);
+void parameterValueUpdated(Parameter param);
 ```
 
 ### RemoveListener
 ```java
-void removed(Parameter param);
+void parameterRemoved(Parameter param);
 ```
 
 ### ErrorListener
@@ -119,5 +121,5 @@ void onError(Exception ex);
 
 ### StatusListener
 ```java
-void statusChanged(String status);
+void statusChanged(Status status, String message);
 ```
