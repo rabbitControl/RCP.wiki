@@ -1,5 +1,7 @@
 ## Namespaces
-// prefix: org.rabbitcontrol
+```
+// optional prefix: org.rabbitcontrol
+
 rcp
   RCPServer
   RCPClient
@@ -20,7 +22,7 @@ rcp.exceptions
 rcp.protocol
   RcpTypes (generated from kaitai)
   Packet
-
+```
 
 ## Classes
 
