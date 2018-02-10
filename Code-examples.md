@@ -45,6 +45,9 @@ Rabbit.ParameterUpdated = (p) =>
 
 //remove parameter
 Rabbit.RemoveParameter(param);
+
+// cleanup
+Rabbit.dispose();
 ```
 
 ## Typical client usage
