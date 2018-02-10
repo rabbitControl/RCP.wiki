@@ -47,7 +47,7 @@ Rabbit.ParameterUpdated = (p) =>
 Rabbit.RemoveParameter(param);
 
 // cleanup
-Rabbit.dispose();
+Rabbit.Dispose();
 ```
 
 ## Typical client usage
@@ -92,4 +92,7 @@ Carrot.StatusChanged = (status, message) =>
      case OK: /*nop*/ break;
   }
 }
+
+// cleanup
+Carrot.Dispose();
 ```
