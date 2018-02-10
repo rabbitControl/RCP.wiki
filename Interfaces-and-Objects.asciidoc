@@ -25,10 +25,21 @@ void added(Parameter param);
 void updated(Parameter param);
 ```
 
+### UpdateValueListener:
+```java
+void valueUpdated(Parameter param);
+```
+
 ### RemoveListener:
 ```java
 void removed(Parameter param);
 ```
+
+### ErrorListener:
+```java
+void onError(Exception ex);
+```
+
 
 ***
 
@@ -47,6 +58,7 @@ boolean updateParameter(Parameter param);
 boolean removeParameter(Parameter param);
 Parameter getParameter(int id);
 void setUpdateListener(UpdateListener listener);
+void setUpdateValueListener(UpdateValueListener listener);
 void setErrorListener(ErrorListener listener);
 ```
 
@@ -57,6 +69,7 @@ RCPClient(ClientTransporter transporter);
 void setTransporter(ClientTransporter transporter);
 void setAddListener(AddListener listener);
 void setUpdateListener(UpdateListener listener);
+void setUpdateValueListener(UpdateValueListener listener);
 void setRemoveListener(RemoveListener listener);
 void init();
 void update(Parameter param);
