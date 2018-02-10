@@ -49,6 +49,8 @@ Parameter getParameter(int id);
 
 ```java
 RCPClient(ClientTransporter transporter);
+void dispose();
+
 void setTransporter(ClientTransporter transporter);
 
 void setAddListener(AddListener listener);
