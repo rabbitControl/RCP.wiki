@@ -9,7 +9,7 @@ Rabbit = new RabbitServer();
 Rabbit.AddTransporter(new WebSocketTransporter(9000));
 
 
-uint id = 123;
+int id = 123;
 var param = ParameterFactory.CreateNumberParameter<float>(id);
 //param now is of type NumberParameter<float>
 //holds param.TypeDefinition of type NumberDefinition<float>
