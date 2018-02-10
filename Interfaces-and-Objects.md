@@ -2,8 +2,7 @@
 
 ### ServerTransporter:
 
-void sendToOne(byte[] _data, Object _id); // send to all
-
+void sendToOne(byte[] _data, Object _id); // send to all\n
 void sendToAll(byte[] _data, Object _excludeId);
 
 void received(byte[] _data, Object _id);
