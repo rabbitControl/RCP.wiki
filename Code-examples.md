@@ -60,6 +60,14 @@ using RCP;
 var Carrot = new RCPClient();
 Carrot.SetTransporter(new WebSocketTransporter("192.168.0.1", 9000));
 
+//add ui element 
+Carrot.ParameterAdded = (p) =>
+{
+   //depending on incoming parameter create respective ui element
+   var uip = new UI...
+   UIParams.Add(p.Id, uip);
+};
+
 //listen for any parameter changes
 Carrot.ParameterUpdated = (p) => 
 {
@@ -91,10 +99,10 @@ Carrot.StatusChanged = (status, message) =>
      case NO_TRANSPORTER: /*show something*/ break;
      case NOT_CONNECTED: /*show something*/ break;
      case CONNECTED: Carrot.Initialize(); break;
-     case VERSION_MISSMATCH: ShowMessage(message); break;
+     case VERSION_MISSMATCH: MessageBox.Show(message); break;
      case OK: /*nop*/ break;
   }
-}
+};
 
 // cleanup
 Carrot.Dispose();
