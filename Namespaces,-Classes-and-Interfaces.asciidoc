@@ -38,7 +38,7 @@ int getConnectionCount();
 
 boolean addParameter(Parameter param);
 boolean updateParameter(Parameter param);
-boolean removeParameter(Parameter param);
+boolean removeParameter(byte[] id);
 Parameter getParameter(byte[] id);
 
 Events:
