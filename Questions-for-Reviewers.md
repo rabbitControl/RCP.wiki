@@ -7,4 +7,5 @@ chained Parameters:
 * missing datatypes?
 * missing options in datatypes?
 * public API of server/client - what's missing?
+* why send the datatype with every message?
 
