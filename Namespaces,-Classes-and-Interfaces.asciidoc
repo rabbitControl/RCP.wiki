@@ -34,16 +34,41 @@ void dispose();
 
 boolean addTransporter(ServerTransporter transporter);
 boolean removeTransporter(ServerTransporter transporter);
-
-void setUpdateListener(UpdateListener listener);
-void setUpdateValueListener(UpdateValueListener listener);
-void setErrorListener(ErrorListener listener);
+int getConnectionCount();
 
 boolean addParameter(Parameter param);
 boolean updateParameter(Parameter param);
 boolean removeParameter(Parameter param);
-Parameter getParameter(int id);
+Parameter getParameter(byte[] id);
+
+Events:
+parameterUpdated(Parameter param);
+parameterValueUpdated(Parameter param);
+onError(Exception ex);
 ```
+
+e.g.:
+### RCPWebSocketServer
+
+```java
+void dispose();
+
+bind(int port);
+unbind();
+
+int getConnectionCount();
+
+boolean addParameter(Parameter param);
+boolean updateParameter(Parameter param);
+boolean removeParameter(Parameter param);
+Parameter getParameter(byte[] id);
+
+Events:
+parameterUpdated(Parameter param);
+parameterValueUpdated(Parameter param);
+onError(Exception ex);
+```
+
 
 ### RCPClient:
 
@@ -53,27 +78,30 @@ void dispose();
 
 void setTransporter(ClientTransporter transporter);
 
-void setAddListener(AddListener listener);
-void setUpdateListener(UpdateListener listener);
-void setUpdateValueListener(UpdateValueListener listener);
-void setRemoveListener(RemoveListener listener);
-void setErrorListener(ErrorListener listener);
-void setStatusListener(StatusListener listener);
+void connect(String host, int port);
+void disconnect();
 
-void initialize();
-void update(Parameter param);
+Status getStatus(); // get current status
+void initialize(); // tries to send an init-command
+void update(Parameter param); // update a parameter
 
-Parameter getParameter(int id);
+Parameter getParameter(byte[] id);
+
+Events:
+parameterAdded(Parameter param);
+parameterUpdated(Parameter param);
+parameterValueUpdated(Parameter param);
+parameterRemoved(Parameter param);
+onError(Exception ex);
+statusChanged(Status status, String message);
 ```
 
 ```java
 enum Status {
-  NO_TRANSPORTER,  
-  NOT_CONNECTED,
-  CONNECTED,
-  INITIALIZING,
+  DISCONNECTED,
+  CONNECTED, // network connected
   VERSION_MISSMATCH,
-  OK
+  OK // connected and version ok
 }
 ```
 
@@ -84,16 +112,31 @@ enum Status {
 ### ServerTransporter
 
 ```java
+bind(int port);
+unbind();
+
 void sendToOne(byte[] _data, Object _id);
 void sendToAll(byte[] _data, Object _excludeId);
-void received(byte[] _data, Object _id);
+
+int getConnectionCount();
+
+Events:
+received(byte[] _data, Object _id);
 ```
 
 ### ClientTransporter
 
 ```java
+void connect(String host, int port);
+void disconnect();
+boolean isConnected();
+
 void send(byte[] _data);
-void received(byte[] _data);
+
+Events:
+connected();
+disconnected();
+received(byte[] _data);
 ```
 
 ### AddListener
