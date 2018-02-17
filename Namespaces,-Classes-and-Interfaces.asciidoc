@@ -138,33 +138,3 @@ connected();
 disconnected();
 received(byte[] _data);
 ```
-
-### AddListener
-```java
-void parameterAdded(Parameter param);
-```
-
-### UpdateListener
-```java
-void parameterUpdated(Parameter param);
-```
-
-### UpdateValueListener
-```java
-void parameterValueUpdated(Parameter param);
-```
-
-### RemoveListener
-```java
-void parameterRemoved(Parameter param);
-```
-
-### ErrorListener
-```java
-void onError(Exception ex);
-```
-
-### StatusListener
-```java
-void statusChanged(Status status, String message);
-```
