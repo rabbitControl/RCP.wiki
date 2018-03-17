@@ -34,10 +34,10 @@ param.Minimum = -1.0f;
 param.Maximum = 1.0f;
 
 var group = RCPFactory.CreateGroup(new byte[] {2});
-group.Add(param);
+group.AddParameter(param);
 
 // add parameter to root-group
-Rabbit.Add(group);
+Rabbit.AddParameter(group);
 
 // sends all changes to all clients
 Rabbit.Update();
@@ -55,13 +55,13 @@ Rabbit.Update();
 
 
 // remove parameter from group
-group.Remove(param);
+group.RemoveParameter(param);
 // send all changes to all clients
 Rabbit.Update();
 
 
 // remove group from rabbit (root-group)
-Rabbit.Remove(group);
+Rabbit.RemoveParameter(group);
 Rabbit.Update();
 
 
@@ -119,6 +119,14 @@ Carrot.StatusChanged = (status, message) =>
      case OK: /*nop*/ break;
   }
 };
+
+
+// e.g. update a parameter
+Carrot.GetParameter(id).Description = "new Description";
+Carrot.GetParameter(id2).Label = "new Label";
+Carrot.Update();
+
+
 
 // cleanup
 Carrot.Dispose();
