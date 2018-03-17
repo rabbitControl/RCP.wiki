@@ -7,5 +7,6 @@ chained Parameters:
 * missing datatypes?
 * missing options in datatypes?
 * public API of server/client - what's missing?
+* how do you want error handling: return bools, throw exceptions, have one global OnError event?
 * why send the datatype with every message?
 
