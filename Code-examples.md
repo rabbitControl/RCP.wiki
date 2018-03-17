@@ -7,35 +7,11 @@ var Rabbit = new RCPServer();
 Rabbit.AddTransporter(new WebSocketTransporter(9000));
 
 
-int id = 123;
-var param = ParameterFactory.CreateNumberParameter<float>(id);
-//param now is of type NumberParameter<float>
-//holds param.TypeDefinition of type NumberDefinition<float>
-param.Label = "My Float";
-param.Value = 0.5f;
-param.Minimum = -1.0f;
-param.Maximum = 1.0f;
-
-var paramGroup = ParameterFactory.CreateParameterGroup(1);
-paramGroup.addChild(param);
-
-//expose parameter
-Rabbit.AddParameter(paramGroup); //sends add to all clients
-
-//update a parameter value
-param.Value = 0.2f;
-//update label
-param.Label = "My better Float";
-//update minimum
-param.Minimum = 0f;
-
-Rabbit.UpdateParameter(param); // this sends an update to all clients
-
-//listen for value updates on the parameter
+// listen for value updates on the parameter
 Rabbit.ParameterValueUpdated = (p) => Log(p.Value);
 
-//listen for any changes on the parameter
-//some of the options of the parameter will be updated but since we don't know which ones, we'll have to take over all of them
+// listen for any changes on the parameter
+// some of the options of the parameter will be updated but since we don't know which ones, we'll have to take over all of them
 Rabbit.ParameterUpdated = (p) => 
 {
    //get application object from a list
@@ -46,8 +22,48 @@ Rabbit.ParameterUpdated = (p) =>
    //...
 };
 
-//remove parameter
-Rabbit.RemoveParameter(param);
+
+// create parameter
+byte[] id = new byte[] {1};
+var param = RCPFactory.CreateNumberParameter<float>(id);
+//param now is of type NumberParameter<float>
+//holds param.TypeDefinition of type NumberDefinition<float>
+param.Label = "My Float";
+param.Value = 0.5f;
+param.Minimum = -1.0f;
+param.Maximum = 1.0f;
+
+var group = RCPFactory.CreateGroup(new byte[] {2});
+group.Add(param);
+
+// add parameter to root-group
+Rabbit.Add(group);
+
+// sends all changes to all clients
+Rabbit.Update();
+
+
+//update a parameter value
+param.Value = 0.2f;
+//update label
+param.Label = "My better Float";
+//update minimum
+param.Minimum = 0f;
+
+// sends all changes to all clients
+Rabbit.Update();
+
+
+// remove parameter from group
+group.Remove(param);
+// send all changes to all clients
+Rabbit.Update();
+
+
+// remove group from rabbit (root-group)
+Rabbit.Remove(group);
+Rabbit.Update();
+
 
 // cleanup
 Rabbit.Dispose();
