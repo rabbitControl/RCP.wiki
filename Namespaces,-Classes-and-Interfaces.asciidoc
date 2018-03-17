@@ -37,9 +37,9 @@ boolean removeTransporter(ServerTransporter transporter);
 int getConnectionCount();
 
 boolean addParameter(Parameter param);
-boolean updateParameter(Parameter param);
 boolean removeParameter(byte[] id);
 Parameter getParameter(byte[] id);
+boolean update();
 
 Events:
 parameterUpdated(Parameter param);
@@ -59,9 +59,9 @@ unbind();
 int getConnectionCount();
 
 boolean addParameter(Parameter param);
-boolean updateParameter(Parameter param);
 boolean removeParameter(Parameter param);
 Parameter getParameter(byte[] id);
+boolean update();
 
 Events:
 parameterUpdated(Parameter param);
@@ -83,7 +83,7 @@ void disconnect();
 
 Status getStatus(); // get current status
 void initialize(); // tries to send an init-command
-void update(Parameter param); // update a parameter
+void update(); // update all changes
 
 Parameter getParameter(byte[] id);
 
