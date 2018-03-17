@@ -53,8 +53,8 @@ e.g.:
 ```java
 void dispose();
 
-bind(int port);
-unbind();
+void bind(String host, int port);
+void unbind();
 
 int getConnectionCount();
 
