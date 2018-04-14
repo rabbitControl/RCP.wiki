@@ -37,8 +37,7 @@ boolean removeTransporter(ServerTransporter transporter);
 int getConnectionCount();
 
 boolean addParameter(Parameter param);
-boolean removeParameter(byte[] id);
-Parameter getParameter(byte[] id);
+boolean removeParameter(Parameter param);
 boolean update();
 
 Events:
@@ -58,7 +57,6 @@ int getConnectionCount();
 
 boolean addParameter(Parameter param);
 boolean removeParameter(Parameter param);
-Parameter getParameter(byte[] id);
 boolean update();
 
 Events:
@@ -72,8 +70,6 @@ onError(Exception ex);
 RCPClient(ClientTransporter transporter);
 void dispose();
 
-void setTransporter(ClientTransporter transporter);
-
 void connect(String host, int port);
 void disconnect();
 
@@ -81,12 +77,8 @@ Status getStatus(); // get current status
 void initialize(); // tries to send an init-command
 void update(); // update all changes
 
-Parameter getParameter(byte[] id);
-
 Events:
 parameterAdded(Parameter param);
-parameterUpdated(Parameter param);
-parameterValueUpdated(Parameter param);
 parameterRemoved(Parameter param);
 onError(Exception ex);
 statusChanged(Status status, String message);
