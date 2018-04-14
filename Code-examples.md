@@ -110,7 +110,11 @@ Carrot.StatusChanged = (status, message) =>
 };
 
 // connect to RabbitServer
-Carrot.Connect("192.168.0.1", 9000);
+try {
+   Carrot.Connect("192.168.0.1", 9000);
+} catch (Exception e) {
+   // handle exceptions
+}
 
 
 // e.g. update a parameter (usually done via UI-Object)
