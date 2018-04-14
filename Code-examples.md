@@ -7,37 +7,23 @@ var Rabbit = new RCPServer();
 Rabbit.AddTransporter(new WebSocketTransporter(9000));
 
 
-// listen for value updates on the parameter
-Rabbit.ParameterValueUpdated = (p) => Log(p.Value);
-
-// listen for any changes on the parameter
-// some of the options of the parameter will be updated but since we don't know which ones, we'll have to take over all of them
-Rabbit.ParameterUpdated = (p) => 
-{
-   //get application object from a list
-   var appObj = AppObjects[p.Id];
-
-   //update application object
-   appObj.Label = p.Label; 
-   //...
-};
-
-
-// create parameter
-byte[] id = new byte[] {1};
-var param = RCPFactory.CreateNumberParameter<float>(id);
-//param now is of type NumberParameter<float>
+// create a number parameter
+var param = Rabbit.Root.CreateNumberParameter<float>();
+//param now is of type NumberParameter<float> in group "Root"
 //holds param.TypeDefinition of type NumberDefinition<float>
 param.Label = "My Float";
 param.Value = 0.5f;
 param.Minimum = -1.0f;
 param.Maximum = 1.0f;
 
-var group = RCPFactory.CreateGroup(new byte[] {2});
-group.AddParameter(param);
+// listen for value updates on the parameter
+param.ValueUpdated = (p) => Log(p.Value);
 
-// add parameter to root-group
-Rabbit.AddParameter(group);
+
+
+var mySubGroup = Rabbit.Root.CreateGroup();
+// move param from root-group to mySubGroup-group
+mySubGroup.AddParameter(param);
 
 // sends all changes to all clients
 Rabbit.Update();
@@ -55,13 +41,13 @@ Rabbit.Update();
 
 
 // remove parameter from group
-group.RemoveParameter(param);
+mySubGroup.RemoveParameter(param);
 // send all changes to all clients
 Rabbit.Update();
 
 
 // remove group from rabbit (root-group)
-Rabbit.RemoveParameter(group);
+Rabbit.Root.RemoveParameter(mySubGroup);
 Rabbit.Update();
 
 
@@ -73,8 +59,7 @@ Rabbit.Dispose();
 ```csharp
 using RCP;
 
-var Carrot = new RCPClient();
-Carrot.SetTransporter(new WebSocketTransporter("192.168.0.1", 9000));
+var Carrot = new RCPClient(new WebSocketTransporter());
 
 //add ui element 
 Carrot.ParameterAdded = (p) =>
@@ -82,26 +67,27 @@ Carrot.ParameterAdded = (p) =>
    //depending on incoming parameter create respective ui element
    var uip = new UI...
    UIParams.Add(p.Id, uip);
+
+   //listen for any parameter changes
+   p.Updated = (p) => 
+   {
+      var uip = UIParams[p.Id];
+      uip.Label = p.Label;
+      //...
+   };
+
+   //listen for any value changes
+   p.ValueUpdated = (p) =>
+   {
+      var uip = UIParams[p.Id];
+      switch(p.Datatype)
+      { 
+          case Datatype.Float32: uip.Value = (float)p.Value; break;
+          //...
+      }
+   };
 };
 
-//listen for any parameter changes
-Carrot.ParameterUpdated = (p) => 
-{
-   var uip = UIParams[p.Id];
-   uip.Label = p.Label;
-   //...
-};
-
-//listen for any value changes
-Carrot.ParameterValueUpdated = (p) =>
-{
-   var uip = UIParams[p.Id];
-   switch(p.Datatype)
-   { 
-       case Datatype.Float32: uip.Value = (float)p.Value; break;
-       //...
-   }
-};
 
 Carrot.ParameterRemoved = (p) => 
 {
@@ -120,10 +106,11 @@ Carrot.StatusChanged = (status, message) =>
   }
 };
 
+Carrot.Connect("192.168.0.1", 9000);
 
-// e.g. update a parameter
-Carrot.GetParameter(id).Description = "new Description";
-Carrot.GetParameter(id2).Label = "new Label";
+
+// e.g. update a parameter (usually done via UI-Object)
+Carrot.GetParameter(id).Value = 1234;
 Carrot.Update();
 
 
