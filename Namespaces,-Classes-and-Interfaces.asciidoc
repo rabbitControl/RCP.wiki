@@ -151,6 +151,6 @@ userid
 */
 
 Events:
-parameterUpdated(Parameter param);
-parameterValueUpdated(Parameter param);
+Updated(Parameter param);
+ValueUpdated(Parameter param);
 ```
