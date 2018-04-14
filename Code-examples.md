@@ -65,10 +65,11 @@ var Carrot = new RCPClient(new WebSocketTransporter());
 Carrot.ParameterAdded = (p) =>
 {
    //depending on incoming parameter create respective ui element
-   var uip = new UI...
-   UIParams.Add(p.Id, uip);
+   //UI-object may hold the parameter internally. parameter-(Value)Update events would be handled inside UI
+   var uip = new UI(p); // or similar
+   UIParams.Add(p.Id, uip); // map for demonstration purpose only, not needed if updates are handled inside UI
 
-   //listen for any parameter changes
+   //listen for any parameter changes (may be done inside UI)
    p.Updated = (p) => 
    {
       var uip = UIParams[p.Id];
@@ -76,7 +77,7 @@ Carrot.ParameterAdded = (p) =>
       //...
    };
 
-   //listen for any value changes
+   //listen for any value changes (may be done inside UI)
    p.ValueUpdated = (p) =>
    {
       var uip = UIParams[p.Id];
@@ -91,7 +92,9 @@ Carrot.ParameterAdded = (p) =>
 
 Carrot.ParameterRemoved = (p) => 
 {
-  //remove UI matching p
+   //remove UI matching p
+   var uip = UIParams.Remove(p.Id);
+   uip.Dispose();
 };
 
 Carrot.StatusChanged = (status, message) =>
@@ -106,11 +109,12 @@ Carrot.StatusChanged = (status, message) =>
   }
 };
 
+// connect to RabbitServer
 Carrot.Connect("192.168.0.1", 9000);
 
 
 // e.g. update a parameter (usually done via UI-Object)
-Carrot.GetParameter(id).Value = 1234;
+UIParams[0].Parameter().Value = 1234;
 Carrot.Update();
 
 
