@@ -73,7 +73,6 @@ void dispose();
 void connect(String host, int port);
 void disconnect();
 
-Status getStatus(); // get current status
 void initialize(); // tries to send an init-command
 void update(); // update all changes
 
