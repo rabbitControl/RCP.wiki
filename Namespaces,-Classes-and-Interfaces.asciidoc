@@ -42,8 +42,6 @@ Parameter getParameter(byte[] id);
 boolean update();
 
 Events:
-parameterUpdated(Parameter param);
-parameterValueUpdated(Parameter param);
 onError(Exception ex);
 ```
 
@@ -64,8 +62,6 @@ Parameter getParameter(byte[] id);
 boolean update();
 
 Events:
-parameterUpdated(Parameter param);
-parameterValueUpdated(Parameter param);
 onError(Exception ex);
 ```
 
@@ -137,4 +133,24 @@ Events:
 connected();
 disconnected();
 received(byte[] _data);
+```
+
+### Parameter
+```java
+// setter / getter for all options:
+/*
+id
+typedefinition
+label
+description
+tags
+order
+parentid
+userdata
+userid
+*/
+
+Events:
+parameterUpdated(Parameter param);
+parameterValueUpdated(Parameter param);
 ```
