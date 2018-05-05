@@ -8,7 +8,7 @@ Rabbit.AddTransporter(new WebSocketTransporter(9000));
 
 
 // create a number parameter
-var param = Rabbit.Root.CreateNumberParameter<float>();
+var param = Rabbit.CreateNumberParameter<float>();
 //param now is of type NumberParameter<float> in group "Root"
 //holds param.TypeDefinition of type NumberDefinition<float>
 param.Label = "My Float";
@@ -21,7 +21,7 @@ param.ValueUpdated = (p) => Log(p.Value);
 
 
 
-var mySubGroup = Rabbit.Root.CreateGroup();
+var mySubGroup = Rabbit.CreateGroup();
 // move param from root-group to mySubGroup-group
 mySubGroup.AddParameter(param);
 
@@ -47,7 +47,7 @@ Rabbit.Update();
 
 
 // remove group from rabbit (root-group)
-Rabbit.Root.RemoveParameter(mySubGroup);
+Rabbit.RemoveParameter(mySubGroup);
 Rabbit.Update();
 
 
