@@ -8,10 +8,8 @@ Rabbit.AddTransporter(new WebSocketTransporter(9000));
 
 
 // create a number parameter
-var param = Rabbit.CreateNumberParameter<float>();
+var param = Rabbit.CreateNumberParameter<float>("My FLoat");
 //param now is of type NumberParameter<float> in group "Root"
-//holds param.TypeDefinition of type NumberDefinition<float>
-param.Label = "My Float";
 param.Value = 0.5f;
 param.Minimum = -1.0f;
 param.Maximum = 1.0f;
@@ -21,32 +19,49 @@ param.ValueUpdated = (p) => Log(p.Value);
 
 
 
-var mySubGroup = Rabbit.CreateGroup();
+var mySubGroup = Rabbit.CreateGroup("Group 1");
 // move param from root-group to mySubGroup-group
-mySubGroup.AddParameter(param);
+Rabbit.addParameter(param, mySubGroup);
 
-// sends all changes to all clients
+// create a parameter and add it to a group in one go
+var param1 = Rabbit.CreateNumberParameter<float>("My Float 2", mySubGroup);
+
+// move param1 to root group
+Rabbit.addParameter(param1);
+
+// send all changes to all clients
 Rabbit.Update();
 
 
 //update a parameter value
 param.Value = 0.2f;
-//update label
-param.Label = "My better Float";
 //update minimum
 param.Minimum = 0f;
+//update label
+param.Label = "My better Float";
+
+// deal with multilanguage label
+param.setLanguageLabel("deu", "Ein Szper Float");
+param.setLanguageLabel("deu", "Ein Super Float");
+param.setLanguageLabel("fra", "Une float superbe");
+param.removeLanguageLabel("fra");
+
+// deal with multilanguage Description
+param.setLanguageDescription("deu", "Wert zum Verändern der Geschwindigkeit");
+param.removeLanguageDescription("deu");
 
 // sends all changes to all clients
 Rabbit.Update();
 
 
 // remove parameter from group
-mySubGroup.RemoveParameter(param);
+Rabbit.RemoveParameter(param1);
 // send all changes to all clients
 Rabbit.Update();
 
 
 // remove group from rabbit (root-group)
+// this also removes all children from client
 Rabbit.RemoveParameter(mySubGroup);
 Rabbit.Update();
 
