@@ -2,7 +2,7 @@
 
 | Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
 | --------------|--------------|----------------|-----------------|------------|---------------|
-| **type** | 0x50 (80) | uint16 | 0x0011: textbox | n | type of widget. see widget type-table and widget options
+| **type** | 0x50 (80) | uint16 | textbox (0x0011) | n | type of widget. see widget type-table and widget options
 | enabled | 0x51 (81) | byte | true | y | if widget allows user input
 | label-visible | 0x52	(82) | byte | true | y | if label is visible
 | value-visible | 0x53 (83) | byte | true | y | if value is visible
