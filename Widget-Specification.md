@@ -10,6 +10,18 @@
 | label-position | 0x55 (85) | byte | 0 | y | see label-position table
 | **terminator** | 0 | byte | 0 | n | terminator
 
+
+### label-position table:
+
+| typename   | hex   |
+|------------|-------|
+| left | 0x01 |
+| right | 0x02 |
+| top | 0x03 |
+| bottom | 0x04 |
+| center | 0x05 |
+
+
 ### Widget type table:
 
 | typename   | hex   | description
@@ -35,16 +47,6 @@
 | List | 0x8000 | Layouting Widget for Groups
 | Listpage | 0x8001 | Layouting Widget for Groups
 | Tabs | 0x8002 | Layouting Widget for Groups
-
-### label-position table:
-
-| typename   | hex   |
-|------------|-------|
-| left | 0x01 |
-| right | 0x02 |
-| top | 0x03 |
-| bottom | 0x04 |
-| center | 0x05 |
 
 
 ### Textbox:
