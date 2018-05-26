@@ -4,22 +4,9 @@
 | --------------|--------------|----------------|-----------------|------------|---------------|
 | **type** | 0x50 (80) | uint16 | 0x0011: textbox | n | type of widget. see widget type-table and widget options
 | enabled | 0x51 (81) | byte | true | y | if widget allows user input
-| visible | 0x52 (82) |	byte | true | y | if widget is visible
-| label-visible | 0x53	(83) | byte | true | y | if label is visible
-| value-visible | 0x54 (84) | byte | true | y | if value is visible
-| label-position | 0x55 (85) | byte | 0 | y | see label-position table
+| label-visible | 0x52	(82) | byte | true | y | if label is visible
+| value-visible | 0x53 (83) | byte | true | y | if value is visible
 | **terminator** | 0 | byte | 0 | n | terminator
-
-
-### label-position table:
-
-| typename   | hex   |
-|------------|-------|
-| left | 0x01 |
-| right | 0x02 |
-| top | 0x03 |
-| bottom | 0x04 |
-| center | 0x05 |
 
 
 ### Widget type table:
