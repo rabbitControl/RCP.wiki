@@ -17,7 +17,7 @@ No, the protocol is designed to only send the actual data you want to update.
 Yes and if you're afraid of loosing bangs over an insecure transport (e.g. UDP) then choose a secure transport (e.g. TCP)
 
 ## Does it support arrays?
-Yes, fixed and dynamic.
+Yes, and even lists!
 
 ## Does it suppport datatype X?
 Most likely and if not you can always build your own compound datatype.
