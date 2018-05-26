@@ -98,3 +98,23 @@ It defines the highes level in the hirarchy tree.
 The id of the root-group is 0.
 
 No other Parameter is allowed to have this id.
+
+
+## updateValue
+
+to optimize the update of the value of a parameter, there is a specialized updateValue command in the form:
+
+| Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
+| --------------|--------------|----------------|-----------------|------------|---------------|
+| command       | 0x06         | byte           | -               | n | updateValue command
+| parameter id  |              | int16          | 0               | n | parameter id
+| mandatory part of datatype   |              | byte           | 0               | n | datatype
+| value         |              | type of datatype  | ?               | n | the value
+
+this reduces the amount of data to be sent for a simple value udpate.
+
+e.g.:
+
+updating a int32 with id 0x01 to value 255:
+
+0x06 0x01 0x01 0x15 0x00 0x00 0x00 0xFF (8 bytes)
