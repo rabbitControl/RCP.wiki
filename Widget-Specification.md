@@ -17,11 +17,11 @@
 | Custom Widget | 0x0001 | a custom widget
 | Info | 0x0010 | For discovery: only shows datatype, label. groupParameters are collapsable
 | Textbox | 0x0011 |
-| Bang | 0x0012 |
-| Press | 0x0013 |
-| Toggle | 0x0014 |
+| Bang | 0x0012 | fires on press
+| Press | 0x0013 | onPress sends 1, onRelease sends 0
+| Toggle | 0x0014 | Switch: toggles it's state on each press
 | Numberbox | 0x0015 |
-| Dial | 	0x0016 |
+| Dial | 0x0016 |
 | Slider | 0x0017 |
 | Slider2d | 0x0018 |
 | Range | 0x0019 |
@@ -74,17 +74,11 @@
 | bin | 0x03 |
 
 
-### BangButton:
-- fires on press
+### Dial:
 
-### ToggleButton (Checkbox):
-- Switch: toggles it's state on each press
-
-### PressButton:
-- onPress sends 1, onRelease sends 0
-
-
-### Radiobutton:
+| Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
+| --------------|--------------|----------------|-----------------|------------|---------------|
+| cyclic | 0x56 (86) | boolean | false | y | if dial is cyclic
 
 
 ### Slider:
@@ -94,20 +88,10 @@
 | horizontal | 0x56 (86) | boolean | true | y | if slider is horizontal
 
 
-### Dial:
-
-| Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
-| --------------|--------------|----------------|-----------------|------------|---------------|
-| cyclic | 0x56 (86) | boolean | false | y | if dial is cyclic
-
-
-### Colorbox:
-
 ### Table:
 work-in-progress:
 option: labels for dimensions: array of labels
 
-### Dropdown:
 
 ### Range:
 ```
