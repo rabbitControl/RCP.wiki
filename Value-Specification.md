@@ -177,8 +177,8 @@ e.g.:
 [] –> 0  
 [0] -> 1 0  
 [a, b] -> 2 a b  
-[[a, b, c], [d, e, f]] -> 2 3 a b c 3 d e f  
-[[a, b, c], [d, e]] -> 2 3 a b c 2 d e
+[ [a, b, c], [d, e, f] ] -> 2 3 a b c 3 d e f  
+[ [a, b, c], [d, e] ] -> 2 3 a b c 2 d e
 
 
 | Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
