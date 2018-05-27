@@ -53,6 +53,27 @@ param.removeLanguageDescription("deu");
 // sends all changes to all clients
 Rabbit.Update();
 
+//create a range parameter
+var range = Rabbit.CreateRangeParameter<int>("My Range");
+range.Minimum = -10;
+range.Maximum = 10;
+range.Value = new Range(4, 8);
+
+//create a vector parameter
+var v2 = Rabbit.CreateNumberParameter<Vector2f>("My float V2");
+v2.Minimum = new Vector2f(-4,-5);
+
+//create an array of float
+var floatArray = Rabbit.CreateNumberArrayParameter<float[]>("Float Array", 3);
+floatArray.Minimum = 3f;
+floatArray.Value = new float[3]{5f, 8f, 9f};
+floatArray.Structure = new int[1]{5};
+floatArray.Value = new float[5]{5f, 8f, 9f, 7f, 4f};
+
+var float2dArray = Rabbit.CreateNumberArrayParameter<float[][]>("Float 2d Array", 2, 2);
+float2dArray.Minimum = 3f;
+float2dArray.Value = new float[2][2]{{5f, 8f}, {9f, 5f}};
+
 
 // remove parameter from group
 Rabbit.RemoveParameter(param1);
