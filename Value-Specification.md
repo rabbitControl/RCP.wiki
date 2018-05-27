@@ -58,7 +58,7 @@ byte value:
 
 ### Typedefinition Numbers:
 
-uint8, int8, uint16, int16, ...  
+uint8, int8, uint16, int16, ...  Vector2f32, Vector2i32, Vector3f32, Vector3i32, ...
 see type-table for all number-types.
 
 | Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
@@ -70,6 +70,13 @@ see type-table for all number-types.
 | scale | 0x34 (52) | byte | 0 | y | one of these (0x00, 0x01, 0x02)
 | unit | 0x35 (53) | string-tiny | "" | y | the unit of value
 
+#### scale table
+
+| Name   | hex   |
+|--------|-------|
+| Linear | 0x00 |
+| Log | 0x01 |
+| exp2 | 0x02 |
 
 ### Typedefinition Range:
 
@@ -82,33 +89,6 @@ range-data:
 | --------------|--------------|----------------|-----------------|------------|---------------|
 | **elementtype** | - | TypeDefinition | int32 | n | Number TypeDefintion of range element
 | default | 0x30 (48) | range-data | element-type-default element-type-default | y | default value
-
-
-
-### Typedefinition Vector: Vector2f32, Vector2i8, Vector4f32, ...
-
-VectorXY  
-where X specifies the size  
-where Y specifies the type
-
-see type-table for a full list of available Vector-types.
-
-| Name          | ID hex/dec   | ValueType      | default value   | optional   | description   |
-| --------------|--------------|----------------|-----------------|------------|---------------|
-| default | 0x30 (48) | X times Y | 0 | y | default value
-| minimum | 0x31 (49) | X times Y | 0 | y | min value
-| maximum | 0x32 (50) | X times Y | 0 | y | max value
-| multipleof | 0x33 (51) | X times Y | 0 | y | multiple of value
-| scale | 0x34 (52) | byte | 0 | y | one of these (0x00, 0x01, 0x02)
-| unit | 0x35 (53) | string-tiny | "" | y | the unit of value
-
-#### scale table
-
-| Name   | hex   |
-|--------|-------|
-| Linear | 0x00 |
-| Log | 0x01 |
-| exp2 | 0x02 |
 
 ### Typedefinition String: string
 
