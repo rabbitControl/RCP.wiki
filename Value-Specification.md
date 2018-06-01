@@ -34,8 +34,8 @@
 | RGB | 0x22 (34) |
 | RGBA | 0x23 (35) |
 | Enum | 0x24 (36) |
-| fixed Array | 0x25 (37) |
-| dynamic Array | 0x26 (38) |
+| Array | 0x25 (37) |
+| List | 0x26 (38) |
 | BANG | 0x27 (39) | 0 |
 | group | 0x28 (40) | 0 |
 | URI | 0x2a (42) | size prefixed
