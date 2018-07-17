@@ -1,6 +1,5 @@
-[Specification](https://github.com/rabbitControl/RCP/wiki/Specification)  
-[ValueSpecification](https://github.com/rabbitControl/RCP/wiki/Value-Specification)  
-[Widget Specification](https://github.com/rabbitControl/RCP/wiki/Widget-Specification)
-
+[Specification](https://github.com/rabbitControl/RCP/blob/master/RCPSpecification.md)  
+[ValueSpecification](https://github.com/rabbitControl/RCP/blob/master/RCPValue.md)  
+[Widget Specification](https://github.com/rabbitControl/RCP/blob/master/RCPWidget.md)
 
 ***
