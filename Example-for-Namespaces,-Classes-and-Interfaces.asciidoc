@@ -1,3 +1,5 @@
+Sketches and ideas how an implementation could look like.
+
 ## Namespaces
 ```
 // optional prefix: org.rabbitcontrol
